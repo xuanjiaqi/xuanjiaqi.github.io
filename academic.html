@@ -18,6 +18,17 @@
       --border: #E5DCEB;       /* 淡紫边框线 */
     }
 
+    .hero-list {
+      margin: 14px 0 24px;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+    .hero-list li {
+      margin-bottom: 4px;
+    }
+    
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -320,7 +331,6 @@
         <a href="#publications">论文</a>
         <a href="#research">方向</a>
         <a href="#credentials">资质与荣誉</a>
-        <a href="index.html" class="nav-back">成长档案 ↗</a>
       </nav>
     </div>
   </header>
@@ -330,23 +340,24 @@
 
   <main id="top">
     <!-- Hero 首屏 -->
-    <section class="hero" style="border-top: none;">
-      <div class="avatar-box">
-        <img src="avatar.jpg" alt="宣佳琦" />
-      </div>
-      <div>
-        <div class="hero-tag">联合创始人 · 本科生研究者</div>
+    <div>
+        <!-- 12：删掉了突兀的 “联合创始人 · 本科生研究者” -->
         <h1>宣佳琦</h1>
         <p class="hero-subtitle">专注于生成式视觉学习与可靠 AI 系统，在学术研究与真实产业间搭建桥梁。</p>
-        <p class="hero-desc">
-          米草科技（Spartina Tech）合伙人 / 联合创始人。温州肯恩大学本科在读，数学与应用数学（数据分析方向），辅修金融学，持有 ACCA 会计与商业文凭，曾任浮黎山房国学社社长。研究兴趣涵盖扩散模型、图像与视频生成编辑及多模态视觉推理。
-        </p>
+        <!-- 13：改成一条一条的清晰列表 -->
+        <ul class="hero-list">
+        <li>米草科技（Micao Tech）合伙人 / 联合创始人</li>
+        <li>温州肯恩大学本科在读 · 数学与应用数学（数据分析方向），辅修金融学</li>
+        <li>持有 ACCA 会计与商业文凭，曾任浮黎山房国学社社长</li>
+        <li>研究兴趣：扩散模型、图像与视频生成编辑、多模态视觉推理</li>
+        </ul>
         <div class="btn-group">
-          <a href="#publications" class="btn-primary">浏览论文 →</a>
-          <a href="mailto:xuanjiaqi897@gmail.com" class="btn-outline">Gmail 联系</a>
-          <a href="https://scholar.google.com" target="_blank" class="btn-outline">Google Scholar ↗</a>
+        <a href="#publications" class="btn btn-primary">浏览论文 →</a>
+        <a href="mailto:xuanjiaqi897@gmail.com" class="btn btn-outline">Gmail 联系</a>
+        <a href="你的GoogleScholar链接" target="_blank" class="btn btn-outline">Google Scholar ↗</a>
         </div>
-      </div>
+      
+        </div>
     </section>
 
     <!-- 01 最新动态 -->
