@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宣佳琦 | Xuan Jiaqi · 学术简介</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;           /* 暖宣纸米白 */
+      --surface: #FFFFFF;      /* 卡片净白 */
+      --text: #22252A;         /* 墨黑 */
+      --muted: #6C7075;        /* 黛灰 */
+      --accent: #A66E3E;       /* 赭石棕 */
+      --accent-soft: #F3E9DF;  /* 浅茶底色 */
+      --border: #E8E1D7;       /* 淡纸线 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Noto Serif SC", Georgia, serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* 顶部极简导航 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: "Noto Serif SC", serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--accent); }
+    .nav-back {
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .nav-back:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 右侧竖排邮箱 */
+    .vertical-email {
+      position: fixed;
+      right: 22px;
+      bottom: 48px;
+      writing-mode: vertical-rl;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .vertical-email:hover { color: var(--accent); }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    /* 首屏 Hero */
+    .hero {
+      padding: 88px 0 72px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .avatar-box {
+      width: 240px;
+      height: 300px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(34, 37, 42, 0.06);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 13px;
+      text-align: center;
+      padding: 16px;
+    }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-tag {
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .hero-subtitle {
+      font-family: "Noto Serif SC", serif;
+      font-size: 21px;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 通用板块标题 */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-index {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    /* 最新动态列表 */
+    .news-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+    }
+    .news-date {
+      color: var(--accent);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* 论文列表 */
+    .pub-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pub-year {
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    .pub-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .pub-authors {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .pub-authors strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pub-venue {
+      font-size: 13px;
+      color: #82868C;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #E2D1BE;
+      margin-right: 8px;
+    }
+    .badge-solid {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* 研究方向三列 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pillar {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent-soft);
+    }
+    .pillar-num {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pillar h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .pillar p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 荣誉与认证卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px 60px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
+      .avatar-box { width: 180px; height: 220px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .vertical-email { display: none; }
+      nav { gap: 14px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">宣佳琦 · Xuan Jiaqi</a>
+      <nav>
+        <a href="#news">动态</a>
+        <a href="#publications">论文</a>
+        <a href="#research">方向</a>
+        <a href="#credentials">资质与荣誉</a>
+        <a href="index.html" class="nav-back">成长档案 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 右侧竖排 Gmail 邮箱，请将下面的 xuanjiaqi897@gmail.com 替换为你真实的 Gmail -->
+  <a href="mailto:xuanjiaqi897@gmail.com" class="vertical-email">xuanjiaqi897@gmail.com</a>
+
+  <main id="top">
+    <!-- Hero 首屏 -->
+    <section class="hero" style="border-top: none;">
+      <div class="avatar-box">
+        <!-- 以后把你的照片命名为 avatar.jpg 放到仓库里，取消下面这行的注释即可 -->
+        <!-- <img src="avatar.jpg" alt="宣佳琦" /> -->
+        <span>预留头像位置<br/>（上传 avatar.jpg 后显示）</span>
+      </div>
+      <div>
+        <div class="hero-tag">联合创始人 · 本科生研究者</div>
+        <h1>宣佳琦</h1>
+        <p class="hero-subtitle">专注于生成式视觉学习与可靠 AI 系统，在学术研究与真实产业间搭建桥梁。</p>
+        <p class="hero-desc">
+          米草科技（Micao Tech）合伙人 / 联合创始人。温州肯恩大学本科在读，持有 ACCA 会计与商业文凭，曾任浮黎山房国学社社长。研究兴趣涵盖扩散模型、图像与视频生成编辑及多模态视觉推理。
+        </p>
+        <div class="btn-group">
+          <a href="#publications" class="btn-primary">浏览论文 →</a>
+          <a href="mailto:xuanjiaqi897@gmail.com" class="btn-outline">Gmail 联系</a>
+          <a href="https://scholar.google.com" target="_blank" class="btn-outline">Google Scholar ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 最新动态 -->
+    <section id="news">
+      <div class="sec-index">01 / 最新动态</div>
+      <h2 class="sec-title">最新动态</h2>
+      <div class="news-item">
+        <div class="news-date">2026 年 12 月</div>
+        <div>成为中共预备党员。</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">2026 年 11 月</div>
+        <div>获 ACCA Diploma in Accounting and Business 文凭；完成 Foundations in Professionalism 模块。</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">2026 年</div>
+        <div>ICONIP 2026 两篇论文录用；NeurIPS 2026 Workshop 论文录用。</div>
+      </div>
+      <div class="news-item">
+        <div class="news-date">2026 年 5 月</div>
+        <div>参加 CVIPPR 2026（上海交通大学），作口头报告并获口头报告证书。</div>
+      </div>
+    </section>
+
+    <!-- 02 论文 -->
+    <section id="publications">
+      <div class="sec-index">02 / 学术发表</div>
+      <h2 class="sec-title">论文与预印本</h2>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Think Before You Edit: Chain-of-Thought Image Editing via Video Trajectories</div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Guanchao Tong</div>
+          <div class="pub-venue">International Conference on Neural Information Processing (ICONIP 2026), pp. 433–446</div>
+          <span class="badge">已接收</span><span style="font-size:13px;">Oral</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Trajectory-Aware Diffusion Scheduling: A Search-Based Framework for Training-Free Text-to-Video Generation</div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Guanchao Tong</div>
+          <div class="pub-venue">International Conference on Neural Information Processing (ICONIP 2026), pp. 592–605</div>
+          <span class="badge">已接收</span><span style="font-size:13px;">Oral</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Semantic-Conditioned Diffusion for Task-Driven Underwater Image Enhancement</div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong></div>
+          <div class="pub-venue">2026 Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2026), Shanghai</div>
+          <span class="badge badge-solid">已发表</span><span style="font-size:13px;">Oral</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Error Decomposition for Score-based Graph Generation via Coupled Stochastic Differential Equations</div>
+          <div class="pub-authors">Zhentong Ye, Yingda Yu, Y Shi, <strong>Jiaqi Xuan</strong>, S Zhou, S Dong, G Gupta, Guanchao Tong</div>
+          <div class="pub-venue">The 18th Asian Conference on Machine Learning (ACML 2026)</div>
+          <span class="badge">已接收</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Learnable Trusted Sparse Attention (LTSA) for UHD Image Restoration</div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Haodong Zhang, Shuhui Shi, Xuanyu Teng, Yulin Tang</div>
+          <div class="pub-venue">2026 7th International Conference on Computer Vision, Image and Deep Learning (CVIDL 2026)</div>
+          <span class="badge badge-solid">已发表</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Exploring Fractal Generative Models with Different Alternative Atomic Modules</div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Shuhui Shi, Xuanyu Teng, Guanchao Tong</div>
+          <div class="pub-venue">Sixth International Conference on Image Processing and Intelligent Control (IPIC 2026)</div>
+          <span class="badge badge-solid">已发表</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Severity-Conditioned Diffusion with Path-Sensitivity Regularization and Operator-Aware Conformal Calibration</div>
+          <div class="pub-authors">S Zhou, Yingda Yu, <strong>Jiaqi Xuan</strong>, Zhentong Ye, Xuanyu Teng</div>
+          <div class="pub-venue">2026 6th International Conference on Computer Vision, Application and ...</div>
+          <span class="badge badge-solid">已发表</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">OSEF: One-step evidence fusion for cross-video scene procedure planning</div>
+          <div class="pub-authors">Zhentong Ye, L Zhang, S Zhou, Yingda Yu, Y Shi, <strong>Jiaqi Xuan</strong>, S Dong, Guanchao Tong, M Zhang, ...</div>
+          <div class="pub-venue">arXiv preprint arXiv:2607.29401</div>
+          <span class="badge">预印本</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">Confident Learning for Object Detection under Model Constraints</div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Shuhui Shi, Xuanyu Teng, Shuyang Xu, Guanchao Tong</div>
+          <div class="pub-venue">arXiv preprint arXiv:2601.11640</div>
+          <span class="badge">预印本</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">待补充论文标题（含 NeurIPS 2026 Workshop 录用等两篇未出版论文）</div>
+          <div class="pub-authors"><strong>Jiaqi Xuan</strong> et al.</div>
+          <div class="pub-venue">To appear · 出版后更新链接</div>
+          <span class="badge">已录用待出版</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 研究方向 -->
+    <section id="research">
+      <div class="sec-index">03 / 研究方向</div>
+      <h2 class="sec-title">研究方向</h2>
+      <div class="grid-3">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>生成式视觉学习</h3>
+          <p>扩散模型、图像与视频生成及思维链编辑（Chain-of-Thought Image Editing）。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>图像增强与恢复</h3>
+          <p>面向任务的水下图像增强、超高清（UHD）图像恢复与稀疏注意力机制。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>可靠 AI 与跨学科应用</h3>
+          <p>模型约束下的置信学习、ESG 商业创新及生成式 AI 的产业落地。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 资质、实践与荣誉 -->
+    <section id="credentials">
+      <div class="sec-index">04 / 资质与实践</div>
+      <h2 class="sec-title">专业认证、实践与荣誉</h2>
+
+      <div class="card">
+        <h3>米草科技（Micao Tech） · 合伙人 / 联合创始人</h3>
+        <p>与创始团队共同推进视觉智能、生成式系统与真实产业应用的落地与协同发展。</p>
+      </div>
+
+      <div class="card">
+        <h3>ACCA 专业资格认证</h3>
+        <p>2026.11 获 ACCA Diploma in Accounting and Business 文凭；已通过 BT（2023.12）、FA（2024.02）、MA（2024.04）及 Foundations in Professionalism 模块（2026.11）。</p>
+      </div>
+
+      <div class="card">
+        <h3>重要竞赛与校园荣誉</h3>
+        <p>科研与创新奖学金（团队奖，2025—2026）· 第三届安永 ESG 大学生创新挑战赛宁波初赛一等奖（2024）· 浮黎山房国学社社长（2024.09—2025.06）· 大一先锋 / Cougar Pioneers（2024）· 优秀团员（2024）· 中国红十字会救护员证（2024）</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>宣佳琦 · Xuan Jiaqi · 联系邮箱：<a href="mailto:xuanjiaqi897@gmail.com" style="color:var(--accent);">xuanjiaqi897@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
