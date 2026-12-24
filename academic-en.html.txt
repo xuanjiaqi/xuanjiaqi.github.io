@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jiaqi Xuan | Academic Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F9F7FB;           /* Very light cloud purple */
+      --surface: #FFFFFF;      /* Card pure white */
+      --text: #242129;         /* Ink black with subtle violet */
+      --muted: #6E6875;        /* Muted lotus gray */
+      --accent: #6E4B8A;       /* Classic lilac/imperial purple */
+      --accent-soft: #EFE8F4;  /* Soft purple tint */
+      --border: #E5DCEB;       /* Pale purple border */
+    }
+    .pdf-link {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.85em;
+      font-weight: 600;
+      color: #1a56db;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .pdf-link:hover {
+      border-bottom-color: #1a56db;
+      opacity: 0.85;
+    }
+    .hero-list {
+      margin: 14px 0 24px;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+    .hero-list li {
+      margin-bottom: 4px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Noto Serif", Georgia, serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Minimal sticky header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: "Noto Serif", serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--accent); }
+    .nav-back {
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .nav-back:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Vertical email on right */
+    .vertical-email {
+      position: fixed;
+      right: 22px;
+      bottom: 48px;
+      writing-mode: vertical-rl;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .vertical-email:hover { color: var(--accent); }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 88px 0 72px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .avatar-box {
+      width: 190px;
+      height: 240px;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      box-shadow: 0 8px 24px rgba(110, 75, 138, 0.08);
+    }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .hero-tag {
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-subtitle {
+      font-family: "Noto Serif", serif;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* General section headers */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-index {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    /* News list */
+    .news-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+    }
+    .news-date {
+      color: var(--accent);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* Publications list */
+    .pub-item {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pub-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pub-year {
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    .pub-title {
+      font-family: "Noto Serif", serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .pub-authors {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .pub-authors strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pub-venue {
+      font-size: 13px;
+      color: #82868C;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #E2D1BE;
+      margin-right: 8px;
+    }
+    .badge-solid {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Research pillars (3 columns) */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pillar {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent-soft);
+    }
+    .pillar-num {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pillar h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .pillar p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px 60px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
+      .avatar-box { width: 180px; height: 220px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .vertical-email { display: none; }
+      nav { gap: 14px; font-size: 13px; }
+      .news-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Jiaqi Xuan · 宣佳琦</a>
+      <nav>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#coursework">Coursework &amp; Honors</a>
+        <a href="academic.html" class="nav-back">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <a href="mailto:xuanjiaqi897@gmail.com" class="vertical-email">xuanjiaqi897@gmail.com</a>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" style="border-top: none;">
+      <div class="avatar-box">
+        <img src="avatar.jpg" alt="Jiaqi Xuan" />
+      </div>
+      <div>
+        <h1>Jiaqi Xuan</h1>
+        <p class="hero-subtitle">Focusing on generative visual learning and reliable AI systems, bridging academic research and real-world industry.</p>
+        <ul class="hero-list">
+          <li>Partner / Co-Founder, Micao Tech</li>
+          <li>B.S. Candidate in Mathematical Sciences (Data Analytics Option), Minor in Finance, Wenzhou-Kean University</li>
+          <li>ACCA Diploma in Accounting and Business; Former President, Fuli Shanfang Classical Studies Society</li>
+          <li>Research Interests: Diffusion Models, Image &amp; Video Generation and Editing, Multimodal Visual Reasoning</li>
+        </ul>
+        <div class="btn-group">
+          <a href="#publications" class="btn btn-primary">Publications →</a>
+          <a href="https://mail.google.com/mail/?view=cm&to=xuanjiaqi897@gmail.com" target="_blank" class="btn btn-outline">Email (Gmail) ↗</a>
+          <a href="https://scholar.google.com/citations?user=2cerSRoAAAAJ" target="_blank" class="btn btn-outline">Google Scholar ↗</a>
+          <a href="https://orcid.org/0009-0009-4375-0104" target="_blank" class="btn btn-outline">ORCID ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 News -->
+    <section id="news">
+      <div class="sec-index">01 / Updates</div>
+      <h2 class="sec-title">News</h2>
+      <div class="news-item">
+        <span class="news-date">2026</span>
+        <span class="news-text"><em>AdaPS-COME</em> has been accepted to <strong>PRCV 2026</strong> (to appear); <em>Spatial Grounding or Clinical Shortcut?</em> has been accepted to a <strong>NeurIPS 2026 Workshop</strong> (to appear).</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">2026</span>
+        <span class="news-text">Two co-authored papers at <strong>ICONIP 2026</strong> have been officially published (pp. 433–446, pp. 592–605).</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">Nov 2026</span>
+        <span class="news-text">Awarded the ACCA Diploma in Accounting and Business; completed the Foundations in Professionalism module.</span>
+      </div>
+      <div class="news-item">
+        <span class="news-date">May 2026</span>
+        <span class="news-text">Attended CVIPPR 2026 (Shanghai Jiao Tong University), delivered an oral presentation, and received the Oral Presentation Certificate.</span>
+      </div>
+    </section>
+
+    <!-- 02 Publications -->
+    <section id="publications">
+      <div class="sec-index">02 / Publications</div>
+      <h2 class="sec-title">Papers &amp; Preprints</h2>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Think Before You Edit: Chain-of-Thought Image Editing via Video Trajectories
+            <a href="paper/think-before-you-edit.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Guanchao Tong</div>
+          <div class="pub-venue">International Conference on Neural Information Processing (ICONIP 2026), pp. 433–446</div>
+          <span class="badge badge-solid">Published</span><span style="font-size:13px;">Oral</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Trajectory-Aware Diffusion Scheduling: A Search-Based Framework for Training-Free Text-to-Video Generation
+            <a href="paper/trajectory-aware-diffusion-scheduling.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Guanchao Tong</div>
+          <div class="pub-venue">International Conference on Neural Information Processing (ICONIP 2026), pp. 592–605</div>
+          <span class="badge badge-solid">Published</span><span style="font-size:13px;">Oral</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Semantic-Conditioned Diffusion for Task-Driven Underwater Image Enhancement
+            <a href="paper/semantic-conditioned-diffusion-uie.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong></div>
+          <div class="pub-venue">2026 Asia Conference on Computer Vision, Image Processing and Pattern Recognition (CVIPPR 2026), Shanghai</div>
+          <span class="badge badge-solid">Published</span><span style="font-size:13px;">Oral</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            V-CutBench: When Pairwise Wins Mislead in Streaming Graph Partitioning
+            <a href="paper/v-cutbench-pricai2026.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Zhentong Ye, Sijia Zhou, Yuehan Shi, Yingda Yu, <strong>Jiaqi Xuan</strong>, Gaurav Gupta, Guanchao Tong</div>
+          <div class="pub-venue">Pacific Rim International Conference on Artificial Intelligence (PRICAI 2026)</div>
+          <span class="badge">Accepted</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Error Decomposition for Score-based Graph Generation via Coupled Stochastic Differential Equations
+            <a href="paper/error-decomposition-graph-sde.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Zhentong Ye, Yingda Yu, Y Shi, <strong>Jiaqi Xuan</strong>, S Zhou, S Dong, G Gupta, Guanchao Tong</div>
+          <div class="pub-venue">The 18th Asian Conference on Machine Learning (ACML 2026)</div>
+          <span class="badge">Accepted</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            AdaPS-COME: Adaptive Prediction-Set Reliability for Safe Test-Time Adaptation of Vision Transformers
+            <a href="paper/adaps-come-prcv2026.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yuehan Shi, Sijia Zhou, Yingda Yu, Zhentong Ye, <strong>Jiaqi Xuan</strong>, Guanchao Tong</div>
+          <div class="pub-venue">Chinese Conference on Pattern Recognition and Computer Vision (PRCV 2026)</div>
+          <span class="badge">Accepted</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Spatial Grounding or Clinical Shortcut? Auditing Multimodal Evidence for Glaucoma Visual-Field Prediction
+            <a href="paper/spatial-grounding-glaucoma.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Zhentong Ye, Lei Zhang, Sijia Zhou, Yuehan Shi, Shuaiwu Dong, Pengzhan Guo, Kuan Huang, XiaoLing Huang, Guanchao Tong</div>
+          <div class="pub-venue">NeurIPS 2026 Workshop</div>
+          <span class="badge">Accepted</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Learnable Trusted Sparse Attention (LTSA) for UHD Image Restoration
+            <a href="paper/ltsa-uhd-restoration.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Haodong Zhang, Shuhui Shi, Xuanyu Teng, Yulin Tang</div>
+          <div class="pub-venue">2026 7th International Conference on Computer Vision, Image and Deep Learning (CVIDL 2026)</div>
+          <span class="badge badge-solid">Published</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Exploring Fractal Generative Models with Different Alternative Atomic Modules
+            <!-- Uncomment the line below once the PDF is uploaded -->
+            <!-- <a href="paper/fractal-generative-models.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a> -->
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Shuhui Shi, Xuanyu Teng, Guanchao Tong</div>
+          <div class="pub-venue">Sixth International Conference on Image Processing and Intelligent Control (IPIC 2026)</div>
+          <span class="badge badge-solid">Published</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Severity-Conditioned Diffusion with Path-Sensitivity Regularization and Operator-Aware Conformal Calibration
+            <a href="paper/severity-conditioned-diffusion.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Sijia Zhou, Yingda Yu, <strong>Jiaqi Xuan</strong>, Zhentong Ye, Xuanyu Teng</div>
+          <div class="pub-venue">The 6th International Conference on Computer Vision, Application and Algorithm (CVAA 2026), Hong Kong, China</div>
+          <span class="badge badge-solid">Published</span><span style="font-size:13px;">Poster</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            OSEF: One-step evidence fusion for cross-video scene procedure planning
+            <a href="paper/osef-procedure-planning.pdf.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Zhentong Ye, L Zhang, S Zhou, Yingda Yu, Y Shi, <strong>Jiaqi Xuan</strong>, S Dong, Guanchao Tong, M Zhang, ...</div>
+          <div class="pub-venue">arXiv preprint arXiv:2607.29401</div>
+          <span class="badge">Preprint</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <div class="pub-title">
+            Confident Learning for Object Detection under Model Constraints
+            <a href="paper/confident-learning-mddc.pdf" target="_blank" rel="noopener" class="pdf-link">[PDF]</a>
+          </div>
+          <div class="pub-authors">Yingda Yu, <strong>Jiaqi Xuan</strong>, Shuhui Shi, Xuanyu Teng, Shuyang Xu, Guanchao Tong</div>
+          <div class="pub-venue">arXiv preprint arXiv:2601.11640</div>
+          <span class="badge">Preprint</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Research Interests -->
+    <section id="research">
+      <div class="sec-index">03 / Research</div>
+      <h2 class="sec-title">Research Interests</h2>
+      <div class="grid-3">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <h3>Generative Vision &amp; Multimodal Planning</h3>
+          <p>Diffusion and fractal generative models, training-free video trajectory scheduling, chain-of-thought (CoT) image editing, and cross-video scene procedure planning (OSEF).</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>Reliable AI, Evidence Auditing &amp; Trustworthy Evaluation</h3>
+          <p>Controlled error decomposition (CSEA), joint-route auditing (V-CutBench), safe test-time adaptation (AdaPS-COME), conformal calibration, and confident learning under model constraints (MDDC).</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>Efficient Visual Restoration &amp; Medical AI</h3>
+          <p>Ultra-high-definition (UHD) sparse attention restoration (LTSA), task-driven underwater image enhancement, and multimodal medical evidence auditing with on-demand acquisition for clinical decision-making (RACE).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Coursework & Honors -->
+    <section id="coursework">
+      <div class="sec-index">04 / Coursework &amp; Honors</div>
+      <h2 class="sec-title">Selected Coursework &amp; Honors</h2>
+
+      <div class="news-item">
+        <span class="news-date">AI &amp; Data</span>
+        <span class="news-text">Applied Machine Learning, Statistical Data Mining, Big Data Computing, Data Visualization, Fundamentals of Computer Science</span>
+      </div>
+
+      <div class="news-item">
+        <span class="news-date">Math &amp; Modeling</span>
+        <span class="news-text">Dynamical Systems, Probability &amp; Mathematical Statistics, Applied Statistics, Operations Research, Financial Mathematics, Calculus I &amp; II</span>
+      </div>
+
+      <div class="news-item">
+        <span class="news-date">Finance Minor</span>
+        <span class="news-text">Corporate Finance I &amp; II, Investments, Introduction to Derivatives, Principles of Accounting</span>
+      </div>
+
+      <div class="news-item">
+        <span class="news-date">Honors &amp; Certs</span>
+        <span class="news-text">ACCA Diploma in Accounting and Business (Nov 2026); Kean University Dean's List (Spring 2024); CVIPPR 2026 Oral Presentation Certificate</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Jiaqi Xuan · 宣佳琦 · Contact: <a href="mailto:xuanjiaqi897@gmail.com" style="color:var(--accent);">xuanjiaqi897@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
