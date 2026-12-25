@@ -296,11 +296,16 @@
   <script>
     const buttons = document.querySelectorAll('.filter-btn');
     const blocks = document.querySelectorAll('.stage-block');
+    const timeline = document.querySelector('.timeline');
+
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
+        // 切换按钮高亮状态
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+
         const filter = btn.dataset.filter;
+        // 显示或隐藏对应阶段
         blocks.forEach(block => {
           if (filter === 'all' || block.dataset.stage === filter) {
             block.classList.remove('hidden');
